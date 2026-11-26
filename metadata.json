@@ -1,0 +1,6 @@
+{
+  "name": "Puro Launcher",
+  "description": "Launcher minimalista con fondo blanco, iconos 3D en negro, aplicaciones ocultas, acceso rápido a funciones favoritas y gestos personalizables optimizado para batería.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

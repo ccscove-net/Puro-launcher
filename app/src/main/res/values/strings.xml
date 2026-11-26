@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Puro Launcher</string>
+    <string name="home_search_placeholder">Buscar aplicaciones...</string>
+    <string name="home_favorites_title">Acceso rápido</string>
+    <string name="home_all_apps_hint">Desliza arriba para todas las apps</string>
+    <string name="home_empty_favorites">Sin accesos rápidos fijados</string>
+    <string name="home_empty_favorites_sub">Toca organizar para elegir tus funciones favoritas</string>
+    <string name="drawer_title">Aplicaciones</string>
+    <string name="drawer_search_hint">Filtrar por nombre...</string>
+    <string name="drawer_empty_search">No se encontraron aplicaciones</string>
+    <string name="drawer_hidden_badge">ocultas</string>
+    <string name="settings_title">Configuración</string>
+    <string name="hidden_apps_title">Aplicaciones ocultas</string>
+    <string name="organize_title">Organizar acceso rápido</string>
+    <string name="gestures_title">Gestos personalizables</string>
+    <string name="honor_guide_title">Guía Honor X7d y Batería</string>
+    <string name="action_organize">Organizar</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_back">Volver</string>
+    <string name="torch_on">Linterna encendida</string>
+    <string name="torch_off">Linterna apagada</string>
+    <string name="torch_unavailable">Flash no disponible en este dispositivo</string>
+</resources>

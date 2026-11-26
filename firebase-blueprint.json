@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "LauncherProfile": {
+      "title": "LauncherProfile",
+      "description": "Cloud-synced minimalist launcher configuration for a single user, including favorite quick functions/apps, hidden app packages, custom gestures, and 3D icon appearance.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this launcher profile."
+        },
+        "layoutMode": {
+          "type": "string",
+          "enum": ["list", "grid"],
+          "description": "Home screen favorites layout mode."
+        },
+        "icon3DStyle": {
+          "type": "string",
+          "enum": ["keycap", "emboss"],
+          "description": "Pure black 3D icon rendering style."
+        },
+        "showBatteryPercent": {
+          "type": "boolean",
+          "description": "Whether to show passive battery percentage in home header."
+        },
+        "use24HourClock": {
+          "type": "boolean",
+          "description": "Whether the home clock uses 24-hour format."
+        },
+        "showGridLabels": {
+          "type": "boolean",
+          "description": "Whether to display text labels beneath 3D icons in grid mode."
+        },
+        "hiddenPackages": {
+          "type": "array",
+          "description": "List of Android package names hidden from the app drawer."
+        },
+        "favorites": {
+          "type": "array",
+          "description": "Ordered list of favorite quick function and app slot maps."
+        },
+        "gestures": {
+          "type": "object",
+          "description": "Map of gesture trigger keys to bound action and target app maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "layoutMode",
+        "icon3DStyle",
+        "showBatteryPercent",
+        "use24HourClock",
+        "showGridLabels",
+        "hiddenPackages",
+        "favorites",
+        "gestures",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/launcher_profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/LauncherProfile"
+      },
+      "description": "User-owned cloud backup and sync document for Puro Launcher preferences."
+    }
+  }
+}

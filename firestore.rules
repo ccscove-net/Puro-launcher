@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidLauncherProfile(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.layoutMode is string && data.layoutMode in ['list', 'grid'] &&
+             data.icon3DStyle is string && data.icon3DStyle in ['keycap', 'emboss'] &&
+             data.showBatteryPercent is bool &&
+             data.use24HourClock is bool &&
+             data.showGridLabels is bool &&
+             data.hiddenPackages is list &&
+             data.hiddenPackages.size() <= 200 &&
+             (data.hiddenPackages.size() == 0 || data.hiddenPackages[0] is string) &&
+             data.favorites is list &&
+             data.favorites.size() <= 40 &&
+             (data.favorites.size() == 0 || data.favorites[0] is map) &&
+             data.gestures is map &&
+             data.gestures.keys().size() <= 10 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/launcher_profiles/{profileId} {
+      allow get: if isOwner(userId) && isValidId(profileId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(profileId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'layoutMode', 'icon3DStyle',
+                         'showBatteryPercent', 'use24HourClock', 'showGridLabels',
+                         'hiddenPackages', 'favorites', 'gestures',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'layoutMode', 'icon3DStyle',
+                         'showBatteryPercent', 'use24HourClock', 'showGridLabels',
+                         'hiddenPackages', 'favorites', 'gestures',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidLauncherProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(profileId) &&
+                       isValidLauncherProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'layoutMode', 'icon3DStyle',
+                         'showBatteryPercent', 'use24HourClock', 'showGridLabels',
+                         'hiddenPackages', 'favorites', 'gestures',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(profileId);
+    }
+  }
+}
